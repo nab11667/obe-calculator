@@ -1,0 +1,267 @@
+:root {
+  --bg: #000000;
+  --surface: #121212;
+  --surface-elevated: #1c1c1e;
+  --text: #ffffff;
+  --muted: #a1a1a6;
+  --border: #2c2c2e;
+
+  --btn-num: #333333;
+  --btn-num-hover: #444444;
+  --btn-func: #5c5c5e;
+  --btn-func-hover: #727275;
+  --btn-op: #ff9500;
+  --btn-op-hover: #ffaa33;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.topbar {
+  background: #000000;
+  border-bottom: 1px solid #1c1c1e;
+  color: var(--text);
+  padding: 18px 24px;
+}
+
+.topbar h1 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 20px auto;
+  padding: 0 16px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 18px 20px;
+}
+
+.card h2 {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 14px;
+  letter-spacing: 0.01em;
+}
+
+.card h3 {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+input[type="number"],
+input[type="text"],
+select {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--surface-elevated);
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--btn-op);
+  background: #252528;
+}
+
+input[type="number"] {
+  width: 82px;
+  text-align: center;
+}
+
+.btn {
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.08s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--btn-op);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--btn-op-hover);
+}
+
+.btn-secondary {
+  background: var(--btn-func);
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background: var(--btn-func-hover);
+}
+
+.btn-ghost {
+  background: var(--btn-num);
+  color: #ffffff;
+}
+
+.btn-ghost:hover {
+  background: var(--btn-num-hover);
+}
+
+.btn-action {
+  width: 100%;
+  text-align: center;
+  background: var(--btn-op);
+  color: #ffffff;
+  font-size: 0.92rem;
+  padding: 12px 18px;
+}
+
+.btn-action:hover {
+  background: var(--btn-op-hover);
+}
+
+.btn-outline {
+  width: 100%;
+  text-align: center;
+  background: var(--btn-func);
+  color: #ffffff;
+  padding: 12px 18px;
+}
+
+.btn-outline:hover {
+  background: var(--btn-func-hover);
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+
+.matrix-grid {
+  display: grid;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 6px 0;
+}
+
+.matrix-cell {
+  width: 100%;
+  min-width: 66px;
+  padding: 12px 10px;
+  border-radius: 999px;
+  border: none;
+  background: var(--btn-num);
+  color: #ffffff;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.matrix-cell:focus {
+  background: #444444;
+  outline: 2px solid var(--btn-op);
+  outline-offset: -2px;
+}
+
+.action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.manual-panel {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.manual-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.hidden {
+  display: none;
+}
+
+.output-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+}
+
+.output-box {
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid var(--border);
+  padding: 16px 18px;
+  border-radius: 18px;
+  min-height: 240px;
+  max-height: 420px;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  white-space: pre;
+}
+
+#resultOutput {
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+@media (max-width: 860px) {
+  .workspace-grid,
+  .output-grid {
+    grid-template-columns: 1fr;
+  }
+}

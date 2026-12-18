@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Matriks & OBE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Kalkulator Matriks &amp; Operasi Baris Elementer (OBE)</h1>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Pengaturan Matriks</h2>
+      <div class="controls-row">
+        <label>
+          Baris
+          <input type="number" id="rowsInput" min="1" max="8" value="3" />
+        </label>
+        <label>
+          Kolom
+          <input type="number" id="colsInput" min="1" max="8" value="4" />
+        </label>
+        <button type="button" id="btnSetSize" class="btn btn-primary">Set Ukuran Matriks</button>
+        <button type="button" id="btnSampleSpl" class="btn btn-secondary">Contoh SPL</button>
+        <button type="button" id="btnClear" class="btn btn-ghost">Kosongkan</button>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <section class="card">
+        <h2>Input Matriks (A atau Augmentasi [A|B])</h2>
+        <div id="matrixGrid" class="matrix-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>Pilih Operasi</h2>
+        <div class="action-list">
+          <button type="button" id="btnRef" class="btn btn-action">Eliminasi Gauss (REF)</button>
+          <button type="button" id="btnRref" class="btn btn-action">Gauss-Jordan (RREF)</button>
+          <button type="button" id="btnInverse" class="btn btn-action">Invers Matriks [A|I]</button>
+          <button type="button" id="btnSpl" class="btn-action btn">Selesaikan SPL (Augmented)</button>
+          <button type="button" id="btnManual" class="btn btn-outline">Operasi Manual OBE</button>
+        </div>
+
+        <div id="manualPanel" class="manual-panel hidden">
+          <h3>Operasi Baris Manual</h3>
+          <div class="manual-controls">
+            <select id="manualType">
+              <option value="swap">Tukar Baris (Bi &harr; Bj)</option>
+              <option value="scale">Kali Baris (Bi &larr; k &middot; Bi)</option>
+              <option value="add">Tambah Kelipatan (Bi &larr; Bi + k &middot; Bj)</option>
+            </select>
+
+            <label>
+              Baris 1 (Bi)
+              <input type="number" id="rowA" min="1" value="1" />
+            </label>
+
+            <label id="rowBWrap">
+              Baris 2 (Bj)
+              <input type="number" id="rowB" min="1" value="2" />
+            </label>
+
+            <label id="scalarWrap" class="hidden">
+              Skalar (k)
+              <input type="text" id="scalarVal" value="2" placeholder="cth: -2 atau 1/3" />
+            </label>
+
+            <button type="button" id="btnApplyManual" class="btn btn-primary">Terapkan</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="output-grid">
+      <section class="card">
+        <h2>Proses &amp; Langkah-Langkah OBE</h2>
+        <pre id="stepsOutput" class="output-box">Belum ada operasi yang dijalankan.</pre>
+      </section>
+
+      <section class="card">
+        <h2>Hasil Akhir &amp; Kesimpulan</h2>
+        <pre id="resultOutput" class="output-box">-</pre>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
